@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animated Mesh Gradient Background */
+        .gradient-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 0, 255, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 100, 255, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(139, 0, 255, 0.2) 0%, transparent 50%);
+            animation: meshMove 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes meshMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-5%, -5%) rotate(5deg); }
+            66% { transform: translate(5%, 5%) rotate(-5deg); }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* 3D Flip Animation */
+        .flip-card {
+            perspective: 1000px;
+            width: 100%;
+            height: 500px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            border-radius: 24px;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        /* Glass Buttons */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .glass-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Success Pulse Animation */
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(102, 234, 122, 0.8); }
+            100% { transform: scale(1); }
+        }
+
+        .success-pulse {
+            animation: successPulse 0.5s ease-out;
+        }
+
+        /* Neon Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        /* Mastered Badge */
+        .mastered-badge {
+            background: linear-gradient(135deg, #66D97A, #3DD68C);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(61, 214, 140, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Word Tags (Synonyms/Antonyms) */
+        .word-tag {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .word-tag:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Speaker Button */
+        .speaker-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .speaker-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            transform: scale(1.1);
+        }
+
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Menu Bar */
+        .menu-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            gap: 2rem;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.6rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .menu-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            right: -400px;
+            width: 400px;
+            height: calc(100vh - 70px);
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            transition: right 0.4s ease;
+            overflow-y: auto;
+            z-index: 99;
+            padding: 2rem;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .word-list-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .word-list-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .word-list-item.expanded {
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        /* Difficulty Badge */
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .difficulty-beginner {
+            background: linear-gradient(135deg, #66D97A, #3DD68C);
+            color: white;
+        }
+
+        .difficulty-intermediate {
+            background: linear-gradient(135deg, #F7B733, #FC4A1A);
+            color: white;
+        }
+
+        .difficulty-advanced {
+            background: linear-gradient(135deg, #DA22FF, #9733EE);
+            color: white;
+        }
+
+        /* Quiz Mode */
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(102, 126, 234, 0.6);
+            transform: translateX(10px);
+        }
+
+        .quiz-option.selected {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .quiz-option.correct {
+            background: rgba(61, 214, 140, 0.2);
+            border-color: #3DD68C;
+            animation: correctPulse 0.6s ease;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(255, 75, 75, 0.2);
+            border-color: #FF4B4B;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Main content spacing for menu bar */
+        .main-content {
+            margin-top: 70px;
+        }
+
+        /* Overlay for sidebar */
+        .overlay {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 98;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="gradient-bg"></div>
+
+    <!-- Progress Bar -->
+    <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+
+    <!-- Menu Bar -->
+    <div class="menu-bar">
+        <h2 class="text-white text-xl font-bold"> VocabMaster</h2>
+        <button class="menu-btn active" onclick="switchMode('practice')" id="practiceBtn">
+            Practice Mode
+        </button>
+        <button class="menu-btn" onclick="switchMode('quiz')" id="quizBtn">
+             Quiz Game
+        </button>
+        <button class="menu-btn" onclick="toggleSidebar()" id="wordListBtn">
+             Word List
+        </button>
+        <div class="ml-auto flex items-center gap-4">
+            <div class="text-white text-sm">
+                <span class="text-gray-400">Difficulty:</span>
+                <select id="difficultyFilter" onchange="filterByDifficulty()" class="ml-2 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-lg px-3 py-1 text-white cursor-pointer">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar for Word List -->
+    <div class="sidebar" id="sidebar">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold text-white">Word List</h3>
+            <button onclick="toggleSidebar()" class="text-white text-2xl hover:text-purple-400">×</button>
+        </div>
+        <div id="wordListContainer"></div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Container -->
+    <div class="relative min-h-screen flex items-center justify-center p-6 main-content">
+        <div class="max-w-4xl w-full">
+            
+            <!-- PRACTICE MODE -->
+            <div id="practiceMode" class="practice-container">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-5xl font-bold text-white mb-2">Vocabulary Practice</h1>
+                    <p class="text-gray-300 text-lg">Master your words with style</p>
+                </div>
+
+            <!-- Main Card -->
+            <div class="glass-card rounded-3xl p-8 mb-6">
+                <!-- Card Counter -->
+                <div class="text-center mb-6">
+                    <span class="text-gray-300 text-sm font-semibold">
+                        Card <span id="currentCard">1</span> of <span id="totalCards">0</span>
+                    </span>
+                </div>
+
+                <!-- Flip Card -->
+                <div id="flipCard" class="flip-card cursor-pointer mb-6" onclick="toggleFlip()">
+                    <div class="flip-card-inner">
+                        <!-- Front (Word) -->
+                        <div class="flip-card-front glass-card">
+                            <!-- Speaker Button -->
+                            <button onclick="speakWord(event)" class="speaker-btn" title="Hear pronunciation">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                </svg>
+                            </button>
+                            <h2 class="gradient-text" id="wordFront">Click to start</h2>
+                            <p class="text-gray-400 mt-4 text-sm">Click to reveal definition</p>
+                        </div>
+                        <!-- Back (Definition) -->
+                        <div class="flip-card-back glass-card overflow-y-auto">
+                            <div class="w-full px-6">
+                                <!-- Definition -->
+                                <div class="mb-4">
+                                    <p class="text-purple-300 text-sm font-semibold mb-1">DEFINITION</p>
+                                    <p class="text-white text-lg leading-relaxed" id="definitionBack">
+                                        Definition appears here
+                                    </p>
+                                </div>
+                                
+                                <!-- Examples -->
+                                <div class="mb-4" id="examplesSection">
+                                    <p class="text-blue-300 text-sm font-semibold mb-1">EXAMPLES</p>
+                                    <div id="examplesList" class="text-gray-200 text-sm space-y-2"></div>
+                                </div>
+                                
+                                <!-- Mnemonic -->
+                                <div class="mb-4" id="mnemonicSection">
+                                    <p class="text-yellow-300 text-sm font-semibold mb-1">💡 MEMORY TIP</p>
+                                    <p class="text-gray-200 text-sm italic" id="mnemonicText"></p>
+                                </div>
+                                
+                                <!-- Synonyms & Antonyms -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div id="synonymsSection">
+                                        <p class="text-green-300 text-sm font-semibold mb-1">SYNONYMS</p>
+                                        <div id="synonymsList" class="flex flex-wrap gap-1"></div>
+                                    </div>
+                                    <div id="antonymsSection">
+                                        <p class="text-red-300 text-sm font-semibold mb-1">ANTONYMS</p>
+                                        <div id="antonymsList" class="flex flex-wrap gap-1"></div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-gray-400 mt-4 text-xs text-center">Click to see word</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mastered Status -->
+                <div class="text-center mb-6" id="masteredStatus"></div>
+
+                <!-- Control Buttons -->
+                <div class="flex justify-center gap-4 flex-wrap">
+                    <button onclick="previousCard()" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                        ← Previous
+                    </button>
+                    <button onclick="toggleMastered()" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10" id="masteredBtn">
+                        ✓ Mark as Mastered
+                    </button>
+                    <button onclick="shuffleCards()" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                         Shuffle
+                    </button>
+                    <button onclick="nextCard()" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                        <p class="text-gray-400 text-sm mb-1">Total Words</p>
+                        <p class="text-white text-2xl font-bold" id="totalWords">0</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-sm mb-1">Mastered</p>
+                        <p class="text-green-400 text-2xl font-bold" id="masteredCount">0</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-sm mb-1">Progress</p>
+                        <p class="text-purple-400 text-2xl font-bold" id="progressPercent">0%</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <!-- END PRACTICE MODE -->
+
+            <!-- QUIZ MODE -->
+            <div id="quizMode" class="quiz-container">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-5xl font-bold text-white mb-2">🎯 Quiz Challenge</h1>
+                    <p class="text-gray-300 text-lg">Test your vocabulary knowledge</p>
+                </div>
+
+                <!-- Quiz Stats -->
+                <div class="glass-card rounded-2xl p-6 mb-6">
+                    <div class="grid grid-cols-4 gap-4 text-center">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Question</p>
+                            <p class="text-white text-2xl font-bold"><span id="quizCurrent">1</span>/<span id="quizTotal">5</span></p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Score</p>
+                            <p class="text-purple-400 text-2xl font-bold" id="quizScore">0</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Streak</p>
+                            <p class="text-yellow-400 text-2xl font-bold" id="quizStreak">0 🔥</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Accuracy</p>
+                            <p class="text-green-400 text-2xl font-bold" id="quizAccuracy">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Card -->
+                <div class="glass-card rounded-3xl p-8 mb-6" id="quizCard">
+                    <!-- Question -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="difficulty-badge" id="quizDifficulty">Advanced</span>
+                            <span class="text-gray-400 text-sm">Choose the correct word</span>
+                        </div>
+                        <p class="text-white text-2xl font-semibold mb-2">Definition:</p>
+                        <p class="text-gray-200 text-lg leading-relaxed" id="quizDefinition">
+                            What word matches this definition?
+                        </p>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="quizOptions" class="space-y-3">
+                        <!-- Options will be generated here -->
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="text-center mt-6">
+                        <button onclick="nextQuizQuestion()" id="quizNextBtn" class="glass-btn px-8 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10" style="display: none;">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results -->
+                <div id="quizResults" class="glass-card rounded-3xl p-8" style="display: none;">
+                    <div class="text-center">
+                        <h2 class="text-4xl font-bold text-white mb-4">🎉 Quiz Complete!</h2>
+                        <div class="text-6xl font-bold mb-4">
+                            <span class="gradient-text" id="finalScore">0/5</span>
+                        </div>
+                        <p class="text-gray-300 text-xl mb-6">Accuracy: <span id="finalAccuracy">0%</span></p>
+                        <p class="text-gray-400 mb-8" id="performanceMessage">Great job!</p>
+                        <div class="flex gap-4 justify-center">
+                            <button onclick="restartQuiz()" class="glass-btn px-8 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                                🔄 Try Again
+                            </button>
+                            <button onclick="switchMode('practice')" class="glass-btn px-8 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                                📚 Back to Practice
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Quiz Button -->
+                <div id="quizStart" class="glass-card rounded-3xl p-12 text-center">
+                    <h2 class="text-3xl font-bold text-white mb-4">Ready to test your knowledge?</h2>
+                    <p class="text-gray-300 mb-8">You'll be asked to match definitions with words</p>
+                    <div class="mb-8">
+                        <label class="text-gray-300 mb-3 block">Select Quiz Difficulty:</label>
+                        <div class="flex gap-4 justify-center flex-wrap">
+                            <button onclick="startQuiz('all')" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                                All Levels (Mix)
+                            </button>
+                            <button onclick="startQuiz('beginner')" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                                🟢 Beginner
+                            </button>
+                            <button onclick="startQuiz('intermediate')" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                                🟠 Intermediate
+                            </button>
+                            <button onclick="startQuiz('advanced')" class="glass-btn px-6 py-3 rounded-xl text-white font-semibold hover:text-white transition-colors relative z-10">
+                                🔴 Advanced
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END QUIZ MODE -->
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // WORD BANK - PASTE YOUR WORDS HERE
+        // ========================================
+        // Each word object should have: word, definition, examples, mnemonic, synonyms, antonyms, difficulty, and mastered (boolean)
+        // Difficulty levels: "beginner", "intermediate", "advanced"
+        const wordBank = [
+            {
+                word: "Ephemeral",
+                definition: "Lasting for a very short time; fleeting or transitory in nature.",
+                examples: [
+                    "The beauty of cherry blossoms is ephemeral, lasting only a few weeks each spring.",
+                    "Social media fame is often ephemeral, with influencers rising and falling rapidly."
+                ],
+                mnemonic: "Think 'E-femer-al' sounds like 'E-femur-all' - even strong bones don't last forever!",
+                synonyms: ["transient", "fleeting", "temporary", "short-lived"],
+                antonyms: ["permanent", "eternal", "lasting", "enduring"],
+                difficulty: "advanced",
+                mastered: false
+            },
+            {
+                word: "Serendipity",
+                definition: "The occurrence of events by chance in a happy or beneficial way; a pleasant surprise.",
+                examples: [
+                    "Meeting my best friend was pure serendipity - we sat next to each other by chance.",
+                    "The scientist's greatest discovery came through serendipity while working on an unrelated experiment."
+                ],
+                mnemonic: "Serene + Dipity = Serene happiness from a lucky dip into fate!",
+                synonyms: ["fortune", "luck", "chance", "happy accident"],
+                antonyms: ["misfortune", "bad luck", "planning", "design"],
+                difficulty: "intermediate",
+                mastered: false
+            },
+            {
+                word: "Ubiquitous",
+                definition: "Present, appearing, or found everywhere; existing or being everywhere at the same time.",
+                examples: [
+                    "Smartphones have become ubiquitous in modern society, found in nearly every pocket.",
+                    "Coffee shops are ubiquitous in this city, with one on almost every corner."
+                ],
+                mnemonic: "U-Be-Quit-Us = You'll never quit seeing us everywhere!",
+                synonyms: ["omnipresent", "pervasive", "everywhere", "universal"],
+                antonyms: ["rare", "scarce", "uncommon", "limited"],
+                difficulty: "advanced",
+                mastered: false
+            },
+            {
+                word: "Paradigm",
+                definition: "A typical example or pattern of something; a model or framework for understanding concepts.",
+                examples: [
+                    "The shift from traditional to remote work represents a paradigm change in corporate culture.",
+                    "Einstein's theory of relativity created a new paradigm in physics."
+                ],
+                mnemonic: "Para-dime = A pair of dimes (two examples) showing a pattern!",
+                synonyms: ["model", "framework", "pattern", "archetype"],
+                antonyms: ["anomaly", "exception", "deviation", "irregularity"],
+                difficulty: "intermediate",
+                mastered: false
+            },
+            {
+                word: "Eloquent",
+                definition: "Fluent or persuasive in speaking or writing; clearly expressing or indicating something.",
+                examples: [
+                    "The lawyer's eloquent closing argument moved the jury to tears.",
+                    "Her eloquent silence spoke volumes about her disappointment."
+                ],
+                mnemonic: "El-o-quent = L-o-quent = L (Legendary) speech that quenches your thirst for good words!",
+                synonyms: ["articulate", "fluent", "persuasive", "expressive"],
+                antonyms: ["inarticulate", "tongue-tied", "incoherent", "clumsy"],
+                difficulty: "beginner",
+                mastered: false
+            },
+              {
+        word: "Abstruse",
+        definition: "Difficult to understand; obscure or complex.",
+        examples: [
+            "The professor's abstruse lecture on quantum mechanics confused most students.",
+            "The legal document was filled with abstruse terminology that required expert interpretation."
+        ],
+        mnemonic: "Ab-struse = Absolutely confusing to use!",
+        synonyms: ["obscure", "arcane", "esoteric", "cryptic"],
+        antonyms: ["clear", "simple", "obvious", "straightforward"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Ambiguous",
+        definition: "Unclear; having more than one possible meaning or interpretation.",
+        examples: [
+            "The contract language was ambiguous, leading to legal disputes.",
+            "His ambiguous answer left everyone confused about his true intentions."
+        ],
+        mnemonic: "Am-big-uous = Am I big or small? Unclear!",
+        synonyms: ["unclear", "vague", "uncertain", "equivocal"],
+        antonyms: ["clear", "definite", "unambiguous", "explicit"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Articulate",
+        definition: "Able to express ideas clearly and effectively; well-spoken.",
+        examples: [
+            "She is highly articulate and can explain complex concepts simply.",
+            "The speaker articulated her vision for the company's future with precision."
+        ],
+        mnemonic: "Arti-culate = Art of clear communication!",
+        synonyms: ["eloquent", "fluent", "coherent", "expressive"],
+        antonyms: ["inarticulate", "incoherent", "unclear", "mumbled"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Benevolent",
+        definition: "Kind, generous, and showing goodwill toward others.",
+        examples: [
+            "The benevolent donor gave millions to children's hospitals.",
+            "She had a benevolent smile that put everyone at ease."
+        ],
+        mnemonic: "Bene-volent = Benevolently volunteering kindness!",
+        synonyms: ["kind", "charitable", "generous", "compassionate"],
+        antonyms: ["malevolent", "cruel", "selfish", "unkind"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Candid",
+        definition: "Honest and straightforward; frank and sincere.",
+        examples: [
+            "I appreciate your candid feedback, even though it was critical.",
+            "The politician gave a candid interview about her past mistakes."
+        ],
+        mnemonic: "Can-did = Can tell it like it is!",
+        synonyms: ["frank", "honest", "straightforward", "sincere"],
+        antonyms: ["dishonest", "evasive", "deceptive", "insincere"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Coherent",
+        definition: "Logical and well-organized; easy to understand and make sense of.",
+        examples: [
+            "The student presented a coherent argument supported by evidence.",
+            "After the accident, he struggled to give a coherent account of what happened."
+        ],
+        mnemonic: "Co-herent = Coming together inherently!",
+        synonyms: ["logical", "consistent", "clear", "rational"],
+        antonyms: ["incoherent", "confused", "illogical", "disjointed"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Concise",
+        definition: "Brief and to the point; expressing much in few words.",
+        examples: [
+            "The report should be concise, no more than two pages.",
+            "She gave a concise summary of the meeting in just three sentences."
+        ],
+        mnemonic: "Con-cise = Condensed and precise!",
+        synonyms: ["brief", "succinct", "terse", "compact"],
+        antonyms: ["verbose", "wordy", "lengthy", "rambling"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Conspicuous",
+        definition: "Clearly visible; attracting attention by being unusual or remarkable.",
+        examples: [
+            "The bright red car was conspicuous among the gray sedans.",
+            "His conspicuous absence from the meeting raised many questions."
+        ],
+        mnemonic: "Con-spic-uous = Can spy it easily!",
+        synonyms: ["obvious", "noticeable", "prominent", "striking"],
+        antonyms: ["inconspicuous", "hidden", "subtle", "unnoticeable"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Contemplate",
+        definition: "To think about something deeply and carefully; to consider thoughtfully.",
+        examples: [
+            "She sat by the window, contemplating her next career move.",
+            "The philosopher contemplated the meaning of existence."
+        ],
+        mnemonic: "Con-temple-ate = At the temple, thinking deeply!",
+        synonyms: ["ponder", "consider", "reflect", "meditate"],
+        antonyms: ["ignore", "disregard", "dismiss", "overlook"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Credible",
+        definition: "Believable and trustworthy; capable of being believed.",
+        examples: [
+            "The witness provided a credible account of the incident.",
+            "The scientist's research is credible and well-documented."
+        ],
+        mnemonic: "Cred-ible = Credit-able = Able to give credit to!",
+        synonyms: ["believable", "trustworthy", "reliable", "plausible"],
+        antonyms: ["incredible", "unbelievable", "dubious", "unreliable"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Cursory",
+        definition: "Hasty and superficial; done quickly without attention to detail.",
+        examples: [
+            "He gave the document only a cursory glance before signing it.",
+            "The inspector's cursory examination failed to detect the defect."
+        ],
+        mnemonic: "Cursor-y = Like a cursor flying across = Quick and shallow!",
+        synonyms: ["superficial", "hasty", "brief", "perfunctory"],
+        antonyms: ["thorough", "detailed", "careful", "meticulous"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Deliberate",
+        definition: "Done consciously and intentionally; careful and unhurried.",
+        examples: [
+            "The decision was deliberate, not made on impulse.",
+            "She spoke in a slow, deliberate manner to ensure clarity."
+        ],
+        mnemonic: "De-liberate = Deliver it with thought and freedom!",
+        synonyms: ["intentional", "purposeful", "calculated", "thoughtful"],
+        antonyms: ["accidental", "unintentional", "hasty", "impulsive"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Diligent",
+        definition: "Showing persistent effort and hard work; careful and thorough.",
+        examples: [
+            "The diligent student studied every night and earned top grades.",
+            "Diligent research is required to produce accurate results."
+        ],
+        mnemonic: "Dili-gent = Daily intelligent work!",
+        synonyms: ["hardworking", "industrious", "conscientious", "assiduous"],
+        antonyms: ["lazy", "negligent", "careless", "indolent"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Discreet",
+        definition: "Careful to avoid causing embarrassment or attracting attention; tactful.",
+        examples: [
+            "The doctor was discreet about his patient's medical condition.",
+            "She made discreet inquiries about his background before hiring him."
+        ],
+        mnemonic: "Dis-creet = Distance and discrete = Keep it quiet!",
+        synonyms: ["tactful", "prudent", "careful", "circumspect"],
+        antonyms: ["indiscreet", "careless", "tactless", "obvious"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Elusive",
+        definition: "Difficult to find, catch, or achieve; hard to grasp or define.",
+        examples: [
+            "Success in this field remains elusive for many aspiring artists.",
+            "The elusive criminal evaded capture for years."
+        ],
+        mnemonic: "E-lusive = Easily losing you = Hard to catch!",
+        synonyms: ["evasive", "slippery", "intangible", "fleeting"],
+        antonyms: ["accessible", "attainable", "obvious", "clear"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Emphatic",
+        definition: "Showing strong feeling or emphasis; forceful and definite.",
+        examples: [
+            "She gave an emphatic 'No!' to the proposal.",
+            "The coach was emphatic that practice was mandatory for all players."
+        ],
+        mnemonic: "Em-phatic = Emphasis dramatic!",
+        synonyms: ["forceful", "vigorous", "insistent", "strong"],
+        antonyms: ["tentative", "hesitant", "mild", "weak"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Enigmatic",
+        definition: "Mysterious and difficult to understand; puzzling.",
+        examples: [
+            "The Mona Lisa's enigmatic smile has fascinated viewers for centuries.",
+            "He gave an enigmatic response that left everyone wondering what he meant."
+        ],
+        mnemonic: "Enigma-tic = Like an enigma, mysterious!",
+        synonyms: ["mysterious", "cryptic", "puzzling", "inscrutable"],
+        antonyms: ["clear", "obvious", "straightforward", "transparent"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Erratic",
+        definition: "Unpredictable and inconsistent; not following a regular pattern.",
+        examples: [
+            "His erratic behavior worried his friends and family.",
+            "The stock market has been erratic lately, with wild swings in prices."
+        ],
+        mnemonic: "Err-atic = Making errors automatically = Unpredictable!",
+        synonyms: ["unpredictable", "inconsistent", "irregular", "unstable"],
+        antonyms: ["consistent", "regular", "predictable", "stable"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Evasive",
+        definition: "Avoiding giving direct answers; intentionally vague or ambiguous.",
+        examples: [
+            "The politician gave evasive answers during the press conference.",
+            "His evasive response made it clear he was hiding something."
+        ],
+        mnemonic: "E-vasive = Evading and not telling!",
+        synonyms: ["elusive", "ambiguous", "indirect", "shifty"],
+        antonyms: ["direct", "straightforward", "candid", "honest"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Explicit",
+        definition: "Stated clearly and in detail; leaving no room for confusion.",
+        examples: [
+            "The instructions were explicit and easy to follow.",
+            "She was explicit about her expectations for the project."
+        ],
+        mnemonic: "Ex-plicit = Exit with clear picture!",
+        synonyms: ["clear", "definite", "specific", "unambiguous"],
+        antonyms: ["implicit", "vague", "ambiguous", "unclear"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Fallacious",
+        definition: "Based on a mistaken belief; containing logical errors.",
+        examples: [
+            "His argument was fallacious and easily disproven.",
+            "The fallacious reasoning led to incorrect conclusions."
+        ],
+        mnemonic: "Fall-acious = Falling into false logic!",
+        synonyms: ["false", "erroneous", "misleading", "deceptive"],
+        antonyms: ["correct", "valid", "sound", "logical"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Feasible",
+        definition: "Possible and practical to do; capable of being accomplished.",
+        examples: [
+            "The plan is technically feasible but may be too expensive.",
+            "It's not feasible to complete this project in one week."
+        ],
+        mnemonic: "Feas-ible = Fees-able = Able to afford and do!",
+        synonyms: ["possible", "practical", "viable", "achievable"],
+        antonyms: ["impossible", "impractical", "unfeasible", "unworkable"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Formidable",
+        definition: "Inspiring fear or respect through being impressively powerful or capable.",
+        examples: [
+            "The team faced a formidable opponent in the championship.",
+            "She has formidable skills in negotiation and deal-making."
+        ],
+        mnemonic: "Form-id-able = Form that's able to intimidate!",
+        synonyms: ["intimidating", "daunting", "impressive", "powerful"],
+        antonyms: ["weak", "insignificant", "unimpressive", "harmless"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Frugal",
+        definition: "Careful with money; avoiding waste and unnecessary spending.",
+        examples: [
+            "His frugal lifestyle allowed him to save substantial money.",
+            "The frugal shopper always looks for sales and discounts."
+        ],
+        mnemonic: "Fru-gal = Fruit-gal saves the fruit = Saving resources!",
+        synonyms: ["economical", "thrifty", "prudent", "sparing"],
+        antonyms: ["wasteful", "extravagant", "lavish", "spendthrift"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Hypothetical",
+        definition: "Based on a suggested idea or theory rather than facts; supposed.",
+        examples: [
+            "Let me pose a hypothetical question: What would you do if you won the lottery?",
+            "The scientist tested several hypothetical scenarios in the simulation."
+        ],
+        mnemonic: "Hypo-thetical = Hypothesisetical = Based on theory!",
+        synonyms: ["theoretical", "speculative", "supposed", "imaginary"],
+        antonyms: ["actual", "real", "factual", "concrete"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Impartial",
+        definition: "Not biased or prejudiced; treating all sides fairly.",
+        examples: [
+            "The judge must remain impartial during the trial.",
+            "We need an impartial third party to mediate the dispute."
+        ],
+        mnemonic: "Im-partial = Not partial = Fair to all!",
+        synonyms: ["unbiased", "neutral", "objective", "fair"],
+        antonyms: ["biased", "partial", "prejudiced", "unfair"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Implicit",
+        definition: "Suggested or understood without being directly stated.",
+        examples: [
+            "There was an implicit understanding that everyone would contribute equally.",
+            "The contract contains implicit obligations beyond what is written."
+        ],
+        mnemonic: "Im-plicit = Not explicit = Understood but unstated!",
+        synonyms: ["implied", "tacit", "understood", "unspoken"],
+        antonyms: ["explicit", "stated", "expressed", "clear"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Incessant",
+        definition: "Continuing without pause or interruption; constant and unending.",
+        examples: [
+            "The incessant rain caused severe flooding in the region.",
+            "Her incessant chatter made it impossible to concentrate."
+        ],
+        mnemonic: "In-cess-ant = Not ceasing = Never stopping!",
+        synonyms: ["constant", "continuous", "unending", "perpetual"],
+        antonyms: ["intermittent", "occasional", "sporadic", "periodic"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Inherent",
+        definition: "Existing as a natural or essential part of something; innate.",
+        examples: [
+            "There are inherent risks in any investment strategy.",
+            "Creativity is an inherent quality in all human beings."
+        ],
+        mnemonic: "In-herent = In here it's innate!",
+        synonyms: ["innate", "intrinsic", "built-in", "natural"],
+        antonyms: ["acquired", "external", "extrinsic", "learned"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Insightful",
+        definition: "Having or showing deep understanding and perception.",
+        examples: [
+            "The professor made several insightful observations about the text.",
+            "Her insightful analysis revealed patterns others had missed."
+        ],
+        mnemonic: "In-sight-ful = Full of inner sight!",
+        synonyms: ["perceptive", "astute", "discerning", "penetrating"],
+        antonyms: ["superficial", "shallow", "unperceptive", "obtuse"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Lucid",
+        definition: "Clear and easy to understand; expressed clearly.",
+        examples: [
+            "The patient remained lucid despite the medication.",
+            "She gave a lucid explanation of the complex scientific theory."
+        ],
+        mnemonic: "Lucid = Like light, clear and bright!",
+        synonyms: ["clear", "coherent", "intelligible", "transparent"],
+        antonyms: ["confused", "unclear", "muddled", "obscure"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Meticulous",
+        definition: "Showing great attention to detail; very careful and precise.",
+        examples: [
+            "The architect's meticulous planning ensured no detail was overlooked.",
+            "She is meticulous about keeping accurate financial records."
+        ],
+        mnemonic: "Meti-culous = Minutely ridiculous attention to detail!",
+        synonyms: ["careful", "precise", "thorough", "fastidious"],
+        antonyms: ["careless", "sloppy", "negligent", "haphazard"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Mundane",
+        definition: "Lacking interest or excitement; ordinary and everyday.",
+        examples: [
+            "The job involves many mundane tasks like filing and data entry.",
+            "He longed for adventure to escape his mundane routine."
+        ],
+        mnemonic: "Mun-dane = Monday-like = Boring and ordinary!",
+        synonyms: ["ordinary", "commonplace", "routine", "humdrum"],
+        antonyms: ["extraordinary", "exciting", "exceptional", "remarkable"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Notorious",
+        definition: "Famous or well-known for something bad; having a bad reputation.",
+        examples: [
+            "The area is notorious for high crime rates.",
+            "He became a notorious criminal after a series of bank robberies."
+        ],
+        mnemonic: "No-torious = Known for terrible stories!",
+        synonyms: ["infamous", "disreputable", "ill-famed", "scandalous"],
+        antonyms: ["reputable", "respected", "honored", "unknown"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Obscure",
+        definition: "Not clearly expressed or easily understood; little known or hard to see.",
+        examples: [
+            "The meaning of the ancient text remains obscure to scholars.",
+            "He quoted from an obscure 19th-century poet."
+        ],
+        mnemonic: "Ob-scure = Object secured in darkness = Hidden!",
+        synonyms: ["unclear", "vague", "cryptic", "hidden"],
+        antonyms: ["clear", "obvious", "famous", "well-known"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Ominous",
+        definition: "Suggesting that something bad is going to happen; threatening.",
+        examples: [
+            "Dark clouds gathered, creating an ominous atmosphere.",
+            "The ominous warning signs were ignored by the crew."
+        ],
+        mnemonic: "Omen-ous = Full of bad omens!",
+        synonyms: ["threatening", "menacing", "foreboding", "sinister"],
+        antonyms: ["promising", "favorable", "encouraging", "auspicious"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Ostentatious",
+        definition: "Designed to impress or attract notice; showy and pretentious.",
+        examples: [
+            "His ostentatious display of wealth made others uncomfortable.",
+            "The mansion was ostentatious, with gold-plated fixtures everywhere."
+        ],
+        mnemonic: "Osten-tatious = Showing off your status!",
+        synonyms: ["showy", "flashy", "pretentious", "flamboyant"],
+        antonyms: ["modest", "understated", "humble", "plain"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Perceptive",
+        definition: "Having or showing sensitive insight and understanding.",
+        examples: [
+            "She made a perceptive comment about the underlying issue.",
+            "The perceptive detective noticed small details others missed."
+        ],
+        mnemonic: "Per-cept-ive = Perceiving actively!",
+        synonyms: ["insightful", "observant", "astute", "discerning"],
+        antonyms: ["unperceptive", "obtuse", "insensitive", "unobservant"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Plausible",
+        definition: "Seeming reasonable or probable; believable.",
+        examples: [
+            "His explanation was plausible, though not entirely convincing.",
+            "The theory is plausible but requires more evidence."
+        ],
+        mnemonic: "Plaus-ible = Applause-able = Worth believing!",
+        synonyms: ["believable", "credible", "reasonable", "convincing"],
+        antonyms: ["implausible", "unbelievable", "unlikely", "incredible"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Pragmatic",
+        definition: "Dealing with things practically rather than theoretically; realistic.",
+        examples: [
+            "We need a pragmatic approach to solving this problem.",
+            "Her pragmatic advice helped us make the right decision."
+        ],
+        mnemonic: "Prag-matic = Practical magic = Real-world solutions!",
+        synonyms: ["practical", "realistic", "sensible", "down-to-earth"],
+        antonyms: ["idealistic", "impractical", "theoretical", "unrealistic"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Precarious",
+        definition: "Not securely held or in position; uncertain and risky.",
+        examples: [
+            "The company's financial situation is precarious at best.",
+            "He balanced in a precarious position on the edge of the cliff."
+        ],
+        mnemonic: "Pre-car-ious = Before you care, it's dangerous!",
+        synonyms: ["unstable", "uncertain", "risky", "dangerous"],
+        antonyms: ["stable", "secure", "safe", "certain"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Presume",
+        definition: "To suppose something is true without proof; to take for granted.",
+        examples: [
+            "I presume you've already read the report?",
+            "Don't presume to know what I'm thinking."
+        ],
+        mnemonic: "Pre-sume = Before assuming!",
+        synonyms: ["assume", "suppose", "believe", "take for granted"],
+        antonyms: ["prove", "verify", "confirm", "doubt"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Profound",
+        definition: "Very great or intense; showing deep insight or understanding.",
+        examples: [
+            "The book had a profound impact on my worldview.",
+            "She made several profound observations about human nature."
+        ],
+        mnemonic: "Pro-found = Professionally found deep meaning!",
+        synonyms: ["deep", "intense", "significant", "meaningful"],
+        antonyms: ["shallow", "superficial", "trivial", "insignificant"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Redundant",
+        definition: "No longer needed or useful; unnecessarily repetitive.",
+        examples: [
+            "Many workers were made redundant after the merger.",
+            "The phrase 'free gift' is redundant since gifts are always free."
+        ],
+        mnemonic: "Re-dun-dant = Repeated done again!",
+        synonyms: ["unnecessary", "superfluous", "excessive", "repetitive"],
+        antonyms: ["necessary", "essential", "needed", "concise"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Reluctant",
+        definition: "Unwilling or hesitant; showing doubt or resistance.",
+        examples: [
+            "She was reluctant to share her personal information online.",
+            "The company is reluctant to invest in unproven technology."
+        ],
+        mnemonic: "Re-luct-ant = Really lacking enthusiasm!",
+        synonyms: ["unwilling", "hesitant", "resistant", "disinclined"],
+        antonyms: ["willing", "eager", "enthusiastic", "ready"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Resilient",
+        definition: "Able to recover quickly from difficulties; tough and adaptable.",
+        examples: [
+            "Children are remarkably resilient and bounce back from setbacks.",
+            "The resilient economy recovered quickly after the recession."
+        ],
+        mnemonic: "Re-sili-ent = Re-silly-ent = Bouncing back from being knocked down!",
+        synonyms: ["tough", "strong", "adaptable", "flexible"],
+        antonyms: ["fragile", "weak", "vulnerable", "brittle"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Rhetoric",
+        definition: "The art of effective or persuasive speaking or writing.",
+        examples: [
+            "The politician's rhetoric appealed to voters' emotions.",
+            "His speech was full of empty rhetoric with no substance."
+        ],
+        mnemonic: "Rheto-ric = Rich words for effect!",
+        synonyms: ["eloquence", "oratory", "discourse", "language"],
+        antonyms: ["plain speech", "simplicity", "directness"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Scrutinize",
+        definition: "To examine or inspect closely and thoroughly.",
+        examples: [
+            "The auditor will scrutinize all financial records.",
+            "She scrutinized the contract before signing it."
+        ],
+        mnemonic: "Scruti-nize = Screen and utilize close inspection!",
+        synonyms: ["examine", "inspect", "analyze", "study"],
+        antonyms: ["ignore", "overlook", "neglect", "skim"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Subtle",
+        definition: "Not obvious or easily noticed; delicate and understated.",
+        examples: [
+            "There was a subtle change in her tone of voice.",
+            "The artist used subtle shades of color to create depth."
+        ],
+        mnemonic: "Sub-tle = Slightly below the surface = Hidden!",
+        synonyms: ["understated", "delicate", "nuanced", "refined"],
+        antonyms: ["obvious", "blatant", "overt", "conspicuous"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Succinct",
+        definition: "Brief and clearly expressed; concise and to the point.",
+        examples: [
+            "She gave a succinct summary of the main points.",
+            "His succinct writing style is highly effective."
+        ],
+        mnemonic: "Suc-cinct = Successfully concise!",
+        synonyms: ["concise", "brief", "terse", "compact"],
+        antonyms: ["verbose", "wordy", "lengthy", "rambling"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Superficial",
+        definition: "Existing or occurring at or on the surface; lacking depth.",
+        examples: [
+            "The damage was only superficial and easily repaired.",
+            "His superficial understanding of the subject showed in the exam."
+        ],
+        mnemonic: "Super-ficial = Super face level = Only surface deep!",
+        synonyms: ["shallow", "surface-level", "cursory", "skin-deep"],
+        antonyms: ["deep", "thorough", "profound", "comprehensive"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Tangible",
+        definition: "Able to be touched or felt; real and concrete rather than abstract.",
+        examples: [
+            "We need tangible evidence, not just theories.",
+            "The project produced tangible results that benefited the community."
+        ],
+        mnemonic: "Tang-ible = Touch-angle-able = Can touch it!",
+        synonyms: ["concrete", "physical", "real", "substantial"],
+        antonyms: ["intangible", "abstract", "theoretical", "immaterial"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Tentative",
+        definition: "Not certain or fixed; provisional and subject to change.",
+        examples: [
+            "We've made tentative plans to meet next week.",
+            "She gave a tentative smile, unsure of the situation."
+        ],
+        mnemonic: "Tent-ative = Like a tent, temporary!",
+        synonyms: ["provisional", "uncertain", "hesitant", "preliminary"],
+        antonyms: ["definite", "certain", "final", "confirmed"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Trivial",
+        definition: "Of little value or importance; insignificant.",
+        examples: [
+            "Don't waste time arguing over trivial matters.",
+            "The issue seems trivial compared to our bigger problems."
+        ],
+        mnemonic: "Tri-vial = Three-via-l = Small as three drops!",
+        synonyms: ["unimportant", "insignificant", "minor", "petty"],
+        antonyms: ["important", "significant", "major", "crucial"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Unanimous",
+        definition: "Fully in agreement; with everyone having the same opinion.",
+        examples: [
+            "The jury reached a unanimous verdict of guilty.",
+            "The committee made a unanimous decision to approve the proposal."
+        ],
+        mnemonic: "Uni-animous = One animation = All moving as one!",
+        synonyms: ["united", "agreed", "harmonious", "universal"],
+        antonyms: ["divided", "split", "disagreed", "conflicting"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Unprecedented",
+        definition: "Never done or known before; without previous example.",
+        examples: [
+            "The pandemic brought unprecedented challenges to healthcare systems.",
+            "The company experienced unprecedented growth last year."
+        ],
+        mnemonic: "Un-precedented = Not precedented = Never before!",
+        synonyms: ["unparalleled", "unmatched", "novel", "extraordinary"],
+        antonyms: ["common", "usual", "typical", "ordinary"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Versatile",
+        definition: "Able to adapt or be adapted to many different functions or activities.",
+        examples: [
+            "She's a versatile actress who can play both comedy and drama.",
+            "This versatile tool can be used for multiple purposes."
+        ],
+        mnemonic: "Versa-tile = Verse a tile = Can do many verses!",
+        synonyms: ["adaptable", "flexible", "multifaceted", "all-purpose"],
+        antonyms: ["limited", "inflexible", "specialized", "rigid"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Viable",
+        definition: "Capable of working successfully; feasible and practical.",
+        examples: [
+            "The business plan is financially viable and likely to succeed.",
+            "We need to find a viable alternative to fossil fuels."
+        ],
+        mnemonic: "Vi-able = Vibe-able = Good vibes mean it can work!",
+        synonyms: ["feasible", "workable", "practical", "achievable"],
+        antonyms: ["unworkable", "impractical", "impossible", "unfeasible"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Vigilant",
+        definition: "Keeping careful watch for possible danger or difficulties; alert.",
+        examples: [
+            "Security guards must remain vigilant at all times.",
+            "Parents need to be vigilant about their children's online activities."
+        ],
+        mnemonic: "Vigi-lant = Vigil-ant = Like an ant on vigil, always watching!",
+        synonyms: ["watchful", "alert", "attentive", "observant"],
+        antonyms: ["careless", "inattentive", "negligent", "unaware"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Vindicate",
+        definition: "To clear someone of blame or suspicion; to prove to be right.",
+        examples: [
+            "New evidence vindicated the accused man after years in prison.",
+            "The investigation vindicated her claims of workplace harassment."
+        ],
+        mnemonic: "Vin-dicate = Win and indicate = Prove you're right!",
+        synonyms: ["exonerate", "clear", "absolve", "justify"],
+        antonyms: ["blame", "accuse", "condemn", "convict"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Volatile",
+        definition: "Liable to change rapidly and unpredictably; unstable.",
+        examples: [
+            "The political situation in the region remains highly volatile.",
+            "Stock prices were volatile, fluctuating wildly throughout the day."
+        ],
+        mnemonic: "Volat-ile = Volcano-tile = Explosive and unpredictable!",
+        synonyms: ["unstable", "unpredictable", "erratic", "explosive"],
+        antonyms: ["stable", "constant", "steady", "predictable"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Wary",
+        definition: "Feeling or showing caution about possible dangers or problems.",
+        examples: [
+            "She was wary of strangers offering unsolicited advice.",
+            "Investors are wary after last year's market crash."
+        ],
+        mnemonic: "War-y = War-ready = Cautious of attack!",
+        synonyms: ["cautious", "careful", "suspicious", "guarded"],
+        antonyms: ["careless", "reckless", "trusting", "unwary"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Zealous",
+        definition: "Having or showing great energy or enthusiasm in pursuit of a cause.",
+        examples: [
+            "She's a zealous advocate for environmental protection.",
+            "His zealous support for the team never wavered."
+        ],
+        mnemonic: "Zeal-ous = Full of zeal = Extremely passionate!",
+        synonyms: ["enthusiastic", "passionate", "fervent", "ardent"],
+        antonyms: ["apathetic", "indifferent", "unenthusiastic", "halfhearted"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Alleviate",
+        definition: "To make suffering, deficiency, or a problem less severe.",
+        examples: [
+            "The medication helped alleviate her chronic pain.",
+            "The government implemented policies to alleviate poverty."
+        ],
+        mnemonic: "Al-levi-ate = All levitate up = Lift the burden!",
+        synonyms: ["relieve", "ease", "reduce", "lessen"],
+        antonyms: ["aggravate", "worsen", "intensify", "increase"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Arbitrary",
+        definition: "Based on random choice or personal whim rather than reason or system.",
+        examples: [
+            "The rules seemed arbitrary and unfairly applied.",
+            "His decision was arbitrary, with no clear justification."
+        ],
+        mnemonic: "Arbi-trary = Arbitrator acting randomly!",
+        synonyms: ["random", "capricious", "whimsical", "unreasoned"],
+        antonyms: ["reasoned", "systematic", "logical", "rational"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Augment",
+        definition: "To make something greater by adding to it; to increase or enlarge.",
+        examples: [
+            "She took a second job to augment her income.",
+            "The company will augment its workforce with temporary staff."
+        ],
+        mnemonic: "Aug-ment = Add argument = Add to increase!",
+        synonyms: ["increase", "expand", "enhance", "supplement"],
+        antonyms: ["reduce", "decrease", "diminish", "lessen"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Avid",
+        definition: "Having or showing a keen interest or enthusiasm for something.",
+        examples: [
+            "He's an avid reader who finishes several books each week.",
+            "She's an avid collector of vintage postcards."
+        ],
+        mnemonic: "Av-id = Actively vivid = Intensely interested!",
+        synonyms: ["enthusiastic", "eager", "passionate", "devoted"],
+        antonyms: ["indifferent", "apathetic", "unenthusiastic", "disinterested"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Brevity",
+        definition: "Concise and exact use of words; shortness of time or duration.",
+        examples: [
+            "The brevity of his speech was appreciated by the audience.",
+            "For the sake of brevity, I'll summarize the main points."
+        ],
+        mnemonic: "Brev-ity = Brief-ity = Quality of being brief!",
+        synonyms: ["conciseness", "terseness", "succinctness", "shortness"],
+        antonyms: ["verbosity", "wordiness", "lengthiness", "prolixity"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Catalyst",
+        definition: "A person or thing that precipitates an event or change.",
+        examples: [
+            "The protest became a catalyst for social reform.",
+            "Her encouragement was the catalyst that helped him pursue his dreams."
+        ],
+        mnemonic: "Cata-lyst = Category list = Lists things that spark change!",
+        synonyms: ["stimulus", "trigger", "spark", "impetus"],
+        antonyms: ["deterrent", "hindrance", "obstacle", "barrier"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Circumspect",
+        definition: "Wary and unwilling to take risks; careful and prudent.",
+        examples: [
+            "He was circumspect in his response, avoiding any commitment.",
+            "The circumspect investor carefully researched before buying stocks."
+        ],
+        mnemonic: "Circum-spect = Circle and inspect = Look all around carefully!",
+        synonyms: ["cautious", "careful", "prudent", "wary"],
+        antonyms: ["reckless", "careless", "rash", "imprudent"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Compelling",
+        definition: "Evoking interest, attention, or admiration; powerfully persuasive.",
+        examples: [
+            "The documentary presents a compelling argument for climate action.",
+            "Her compelling performance earned her an award nomination."
+        ],
+        mnemonic: "Com-pelling = Completely pulling you in!",
+        synonyms: ["convincing", "persuasive", "forceful", "gripping"],
+        antonyms: ["unconvincing", "weak", "boring", "uninteresting"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Conformity",
+        definition: "Compliance with standards, rules, or laws; behavior in accordance with norms.",
+        examples: [
+            "The company demands strict conformity to safety regulations.",
+            "Social pressure often leads to conformity rather than individuality."
+        ],
+        mnemonic: "Con-form-ity = Together forming unity = Following the norm!",
+        synonyms: ["compliance", "obedience", "agreement", "conventionality"],
+        antonyms: ["nonconformity", "rebellion", "defiance", "individuality"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Decisive",
+        definition: "Settling an issue; having the power to decide; showing determination.",
+        examples: [
+            "The general made a decisive move that won the battle.",
+            "She's a decisive leader who acts quickly and confidently."
+        ],
+        mnemonic: "De-cis-ive = De-scissors = Cuts through to decision!",
+        synonyms: ["conclusive", "determined", "resolute", "definitive"],
+        antonyms: ["indecisive", "hesitant", "uncertain", "wavering"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Deficient",
+        definition: "Not having enough of a specified quality or ingredient; lacking.",
+        examples: [
+            "The diet was deficient in essential vitamins and minerals.",
+            "His proposal was deficient in detail and supporting evidence."
+        ],
+        mnemonic: "De-fici-ent = De-fish-ent = Not enough fish = Lacking!",
+        synonyms: ["lacking", "inadequate", "insufficient", "incomplete"],
+        antonyms: ["sufficient", "adequate", "abundant", "complete"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Defer",
+        definition: "To put off or delay; to submit to another's judgment or opinion.",
+        examples: [
+            "We'll defer the decision until more information is available.",
+            "I defer to your expertise on this matter."
+        ],
+        mnemonic: "De-fer = De-far = Push it far away = Postpone!",
+        synonyms: ["postpone", "delay", "put off", "yield"],
+        antonyms: ["advance", "expedite", "hasten", "resist"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Derive",
+        definition: "To obtain something from a source; to originate from.",
+        examples: [
+            "Many English words derive from Latin and Greek.",
+            "She derives great satisfaction from helping others."
+        ],
+        mnemonic: "De-rive = From river = Flow from the source!",
+        synonyms: ["obtain", "get", "extract", "originate"],
+        antonyms: ["give", "provide", "contribute", "supply"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Disparity",
+        definition: "A great difference or inequality between things.",
+        examples: [
+            "There's a growing disparity between rich and poor in many countries.",
+            "The disparity in wages between men and women is still significant."
+        ],
+        mnemonic: "Dis-parity = Dis-pair-ity = Not pairing equally = Inequality!",
+        synonyms: ["inequality", "difference", "gap", "discrepancy"],
+        antonyms: ["equality", "similarity", "parity", "uniformity"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Distinct",
+        definition: "Recognizably different in nature; clearly separate and different.",
+        examples: [
+            "Each species has distinct characteristics that set it apart.",
+            "The wine has a distinct flavor of cherry and oak."
+        ],
+        mnemonic: "Dis-tinct = This-stinks differently = Different!",
+        synonyms: ["different", "separate", "individual", "unique"],
+        antonyms: ["similar", "indistinct", "vague", "identical"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Empirical",
+        definition: "Based on observation or experience rather than theory or logic.",
+        examples: [
+            "The hypothesis is supported by empirical evidence from multiple studies.",
+            "Science relies on empirical data to validate theories."
+        ],
+        mnemonic: "Em-pirical = Emperor-ical = Emperor sees with own eyes!",
+        synonyms: ["observational", "experimental", "practical", "factual"],
+        antonyms: ["theoretical", "speculative", "hypothetical", "abstract"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Endorse",
+        definition: "To declare one's public approval or support of something.",
+        examples: [
+            "The senator endorsed the candidate for mayor.",
+            "Several celebrities endorsed the new product in advertisements."
+        ],
+        mnemonic: "En-dorse = On door sign = Put your name on it!",
+        synonyms: ["support", "approve", "back", "sanction"],
+        antonyms: ["oppose", "reject", "disapprove", "condemn"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Exacerbate",
+        definition: "To make a problem, bad situation, or negative feeling worse.",
+        examples: [
+            "The dry weather exacerbated the wildfire situation.",
+            "His rude comments only exacerbated the tension between them."
+        ],
+        mnemonic: "Ex-acerbate = Extra sour bait = Make it more bitter!",
+        synonyms: ["worsen", "aggravate", "intensify", "compound"],
+        antonyms: ["alleviate", "improve", "ease", "soothe"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Exempt",
+        definition: "Free from an obligation or liability imposed on others.",
+        examples: [
+            "Children under five are exempt from paying admission.",
+            "The charity is exempt from paying taxes."
+        ],
+        mnemonic: "Ex-empt = Exit empty = Leave without obligation!",
+        synonyms: ["excused", "free", "immune", "released"],
+        antonyms: ["liable", "subject", "obligated", "required"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Facilitate",
+        definition: "To make an action or process easier or more achievable.",
+        examples: [
+            "Technology can facilitate communication across long distances.",
+            "The moderator's role is to facilitate productive discussion."
+        ],
+        mnemonic: "Facili-tate = Facility-ate = Provide the facility to make it easy!",
+        synonyms: ["enable", "ease", "assist", "help"],
+        antonyms: ["hinder", "obstruct", "impede", "complicate"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Inevitable",
+        definition: "Certain to happen; unavoidable.",
+        examples: [
+            "Change is inevitable in any organization.",
+            "With such reckless driving, an accident was inevitable."
+        ],
+        mnemonic: "In-evit-able = Not evitable = Cannot avoid it!",
+        synonyms: ["unavoidable", "certain", "inescapable", "destined"],
+        antonyms: ["avoidable", "preventable", "uncertain", "unlikely"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Justify",
+        definition: "To show or prove to be right or reasonable; to provide valid reasons.",
+        examples: [
+            "Can you justify your decision to quit without notice?",
+            "The high cost is justified by the superior quality."
+        ],
+        mnemonic: "Just-ify = Make it just = Prove it's fair!",
+        synonyms: ["defend", "explain", "validate", "warrant"],
+        antonyms: ["condemn", "criticize", "blame", "invalidate"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Manifest",
+        definition: "Clear or obvious to the eye or mind; to display or show clearly.",
+        examples: [
+            "Her joy was manifest in her broad smile.",
+            "The symptoms of the disease began to manifest after two weeks."
+        ],
+        mnemonic: "Mani-fest = Many festivals = Clearly visible celebration!",
+        synonyms: ["obvious", "apparent", "evident", "clear"],
+        antonyms: ["hidden", "obscure", "unclear", "concealed"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Negligible",
+        definition: "So small or unimportant as to be not worth considering.",
+        examples: [
+            "The cost difference is negligible, only a few cents.",
+            "The side effects were negligible and didn't affect most patients."
+        ],
+        mnemonic: "Neglig-ible = Neglect-able = Can be neglected!",
+        synonyms: ["insignificant", "minimal", "trivial", "minor"],
+        antonyms: ["significant", "substantial", "considerable", "important"],
+        difficulty: "advanced",
+        mastered: false
+    },
+    {
+        word: "Objective",
+        definition: "Not influenced by personal feelings; based on facts; a goal or aim.",
+        examples: [
+            "The journalist strived to remain objective in her reporting.",
+            "Our objective is to increase sales by 20% this year."
+        ],
+        mnemonic: "Ob-jective = Object-ive = Focus on the object, not feelings!",
+        synonyms: ["impartial", "unbiased", "neutral", "fair"],
+        antonyms: ["subjective", "biased", "prejudiced", "partial"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Prevail",
+        definition: "To prove more powerful or superior; to be widespread or current.",
+        examples: [
+            "Justice will prevail in the end.",
+            "A spirit of optimism prevailed throughout the conference."
+        ],
+        mnemonic: "Pre-vail = Before the veil = Come out on top!",
+        synonyms: ["triumph", "win", "succeed", "overcome"],
+        antonyms: ["lose", "fail", "surrender", "succumb"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Reinforce",
+        definition: "To strengthen or support; to make stronger with additional material or support.",
+        examples: [
+            "The walls were reinforced with steel beams.",
+            "Positive feedback reinforces good behavior in children."
+        ],
+        mnemonic: "Re-in-force = Re-in-force = Put force back in!",
+        synonyms: ["strengthen", "fortify", "bolster", "support"],
+        antonyms: ["weaken", "undermine", "diminish", "reduce"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Skeptical",
+        definition: "Not easily convinced; having doubts or reservations.",
+        examples: [
+            "I'm skeptical about claims that seem too good to be true.",
+            "Scientists remain skeptical until theories are thoroughly tested."
+        ],
+        mnemonic: "Skept-ical = Accept-ical? Not easily!",
+        synonyms: ["doubtful", "dubious", "questioning", "suspicious"],
+        antonyms: ["believing", "trusting", "credulous", "convinced"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Stimulate",
+        definition: "To encourage or arouse interest or enthusiasm; to cause to become active.",
+        examples: [
+            "Coffee stimulates the central nervous system.",
+            "The teacher uses games to stimulate students' interest in learning."
+        ],
+        mnemonic: "Stimu-late = Stimulus late = Wake up and activate!",
+        synonyms: ["encourage", "arouse", "motivate", "inspire"],
+        antonyms: ["discourage", "depress", "inhibit", "suppress"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Tolerant",
+        definition: "Showing willingness to allow or accept different opinions or behavior.",
+        examples: [
+            "A tolerant society respects diversity and different viewpoints.",
+            "She's very tolerant of her children's mistakes as they learn."
+        ],
+        mnemonic: "Toler-ant = To-let-rant = Let others rant freely!",
+        synonyms: ["accepting", "open-minded", "permissive", "understanding"],
+        antonyms: ["intolerant", "bigoted", "narrow-minded", "prejudiced"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Undermine",
+        definition: "To damage or weaken someone or something gradually or insidiously.",
+        examples: [
+            "Constant criticism can undermine a person's confidence.",
+            "The scandal undermined public trust in the institution."
+        ],
+        mnemonic: "Under-mine = Mine underneath = Dig under to weaken!",
+        synonyms: ["weaken", "sabotage", "subvert", "damage"],
+        antonyms: ["strengthen", "support", "reinforce", "bolster"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Validate",
+        definition: "To check or prove the validity or accuracy of something; to confirm.",
+        examples: [
+            "The experiment validated the scientist's hypothesis.",
+            "His success validated years of hard work and dedication."
+        ],
+        mnemonic: "Valid-ate = Make it valid = Confirm it's correct!",
+        synonyms: ["confirm", "verify", "substantiate", "authenticate"],
+        antonyms: ["invalidate", "disprove", "refute", "reject"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Adequate",
+        definition: "Enough for a specific purpose; satisfactory but not abundant.",
+        examples: [
+            "The salary was adequate to cover basic living expenses.",
+            "We need adequate preparation time before the big presentation."
+        ],
+        mnemonic: "Ade-quate = Add-equate = Add just equal enough!",
+        synonyms: ["sufficient", "acceptable", "satisfactory", "suitable"],
+        antonyms: ["inadequate", "insufficient", "lacking", "deficient"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Contradict",
+        definition: "To assert the opposite of a statement; to be in conflict with.",
+        examples: [
+            "Don't contradict your supervisor in front of clients.",
+            "The evidence contradicts his version of events."
+        ],
+        mnemonic: "Contra-dict = Counter-dictate = Say the opposite!",
+        synonyms: ["oppose", "deny", "dispute", "refute"],
+        antonyms: ["confirm", "agree", "support", "corroborate"],
+        difficulty: "beginner",
+        mastered: false
+    },
+    {
+        word: "Deduce",
+        definition: "To arrive at a conclusion by reasoning; to infer from evidence.",
+        examples: [
+            "From the clues, the detective deduced who committed the crime.",
+            "We can deduce from the data that sales are increasing."
+        ],
+        mnemonic: "De-duce = De-produce = Produce a conclusion from evidence!",
+        synonyms: ["infer", "conclude", "reason", "derive"],
+        antonyms: ["guess", "assume", "speculate"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Infer",
+        definition: "To conclude or judge from evidence and reasoning rather than explicit statements.",
+        examples: [
+            "From her tone, I inferred that she was upset.",
+            "We can infer from the fossil record that climate changed dramatically."
+        ],
+        mnemonic: "In-fer = In-further = Go further into meaning!",
+        synonyms: ["deduce", "conclude", "gather", "surmise"],
+        antonyms: ["state", "declare", "announce", "assert"],
+        difficulty: "intermediate",
+        mastered: false
+    },
+    {
+        word: "Substantiate",
+        definition: "To provide evidence to support or prove the truth of something.",
+        examples: [
+            "The witness was unable to substantiate her claims.",
+            "You need to substantiate your argument with credible sources."
+        ],
+        mnemonic: "Sub-stanti-ate = Substantial-ate = Make it substantial with proof!",
+        synonyms: ["verify", "confirm", "validate", "corroborate"],
+        antonyms: ["disprove", "refute", "contradict", "invalidate"],
+        difficulty: "advanced",
+        mastered: false
+    }
+        ];
+
+        // ========================================
+        // APPLICATION STATE
+        // ========================================
+        let currentIndex = 0;
+        let isFlipped = false;
+        let currentMode = 'practice'; // 'practice' or 'quiz'
+        let filteredWordBank = [...wordBank]; // For difficulty filtering
+
+        // Quiz State
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizStreak = 0;
+        let quizAnswered = 0;
+        let selectedAnswer = null;
+
+        // ========================================
+        // INITIALIZATION
+        // ========================================
+        function init() {
+            updateDisplay();
+            updateStats();
+            updateProgress();
+        }
+
+        // ========================================
+        // CARD DISPLAY
+        // ========================================
+        function updateDisplay() {
+            if (filteredWordBank.length === 0) {
+                alert('No words match this difficulty level!');
+                return;
+            }
+            
+            const flipCard = document.getElementById('flipCard');
+            const currentCard = filteredWordBank[currentIndex];
+            
+            // Reset flip state
+            flipCard.classList.remove('flipped');
+            isFlipped = false;
+            
+            // Update front content
+            document.getElementById('wordFront').textContent = currentCard.word;
+            document.getElementById('currentCard').textContent = currentIndex + 1;
+            document.getElementById('totalCards').textContent = filteredWordBank.length;
+            
+            // Update back content - Definition
+            document.getElementById('definitionBack').textContent = currentCard.definition;
+            
+            // Update Examples
+            const examplesList = document.getElementById('examplesList');
+            examplesList.innerHTML = '';
+            if (currentCard.examples && currentCard.examples.length > 0) {
+                currentCard.examples.forEach((example, idx) => {
+                    const exampleDiv = document.createElement('div');
+                    exampleDiv.className = 'text-gray-200 text-sm leading-relaxed';
+                    exampleDiv.innerHTML = `<span class="text-blue-400">${idx + 1}.</span> "${example}"`;
+                    examplesList.appendChild(exampleDiv);
+                });
+            }
+            
+            // Update Mnemonic
+            const mnemonicText = document.getElementById('mnemonicText');
+            if (currentCard.mnemonic) {
+                mnemonicText.textContent = currentCard.mnemonic;
+                document.getElementById('mnemonicSection').style.display = 'block';
+            } else {
+                document.getElementById('mnemonicSection').style.display = 'none';
+            }
+            
+            // Update Synonyms
+            const synonymsList = document.getElementById('synonymsList');
+            synonymsList.innerHTML = '';
+            if (currentCard.synonyms && currentCard.synonyms.length > 0) {
+                currentCard.synonyms.forEach(syn => {
+                    const tag = document.createElement('span');
+                    tag.className = 'word-tag';
+                    tag.textContent = syn;
+                    synonymsList.appendChild(tag);
+                });
+            }
+            
+            // Update Antonyms
+            const antonymsList = document.getElementById('antonymsList');
+            antonymsList.innerHTML = '';
+            if (currentCard.antonyms && currentCard.antonyms.length > 0) {
+                currentCard.antonyms.forEach(ant => {
+                    const tag = document.createElement('span');
+                    tag.className = 'word-tag';
+                    tag.textContent = ant;
+                    antonymsList.appendChild(tag);
+                });
+            }
+            
+            // Update mastered status
+            updateMasteredDisplay();
+        }
+
+        // ========================================
+        // FLIP CARD TOGGLE
+        // ========================================
+        function toggleFlip() {
+            const flipCard = document.getElementById('flipCard');
+            flipCard.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        // ========================================
+        // AUDIO PRONUNCIATION
+        // ========================================
+        function speakWord(event) {
+            // Prevent card flip when clicking speaker button
+            event.stopPropagation();
+            
+            const currentCard = filteredWordBank[currentIndex];
+            
+            // Check if speech synthesis is supported
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(currentCard.word);
+                utterance.rate = 0.8; // Slightly slower for clarity
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Speak the word
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        }
+
+        // ========================================
+        // NAVIGATION
+        // ========================================
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % filteredWordBank.length;
+            updateDisplay();
+        }
+
+        function previousCard() {
+            currentIndex = (currentIndex - 1 + filteredWordBank.length) % filteredWordBank.length;
+            updateDisplay();
+        }
+
+        // ========================================
+        // SHUFFLE CARDS
+        // ========================================
+        function shuffleCards() {
+            // Shuffle the filtered word bank
+            filteredWordBank = shuffleArray(filteredWordBank);
+            currentIndex = 0;
+            updateDisplay();
+        }
+
+        // ========================================
+        // MASTERED FUNCTIONALITY
+        // ========================================
+        function toggleMastered() {
+            const currentCard = filteredWordBank[currentIndex];
+            currentCard.mastered = !currentCard.mastered;
+            
+            // Trigger success animation
+            if (currentCard.mastered) {
+                const flipCard = document.getElementById('flipCard');
+                flipCard.classList.add('success-pulse');
+                setTimeout(() => flipCard.classList.remove('success-pulse'), 500);
+            }
+            
+            updateMasteredDisplay();
+            updateStats();
+            updateProgress();
+        }
+
+        function updateMasteredDisplay() {
+            const currentCard = filteredWordBank[currentIndex];
+            const statusDiv = document.getElementById('masteredStatus');
+            const masteredBtn = document.getElementById('masteredBtn');
+            
+            if (currentCard.mastered) {
+                statusDiv.innerHTML = '<span class="mastered-badge">✓ Mastered</span>';
+                masteredBtn.textContent = '✗ Unmark Mastered';
+            } else {
+                statusDiv.innerHTML = '';
+                masteredBtn.textContent = '✓ Mark as Mastered';
+            }
+        }
+
+        // ========================================
+        // STATISTICS
+        // ========================================
+        function updateStats() {
+            const masteredCount = wordBank.filter(card => card.mastered).length;
+            const totalWords = wordBank.length;
+            const progressPercent = totalWords > 0 ? Math.round((masteredCount / totalWords) * 100) : 0;
+            
+            document.getElementById('totalWords').textContent = totalWords;
+            document.getElementById('masteredCount').textContent = masteredCount;
+            document.getElementById('progressPercent').textContent = progressPercent + '%';
+        }
+
+        // ========================================
+        // PROGRESS BAR
+        // ========================================
+        function updateProgress() {
+            const masteredCount = wordBank.filter(card => card.mastered).length;
+            const totalWords = wordBank.length;
+            const progressPercent = totalWords > 0 ? (masteredCount / totalWords) * 100 : 0;
+            
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+        }
+
+        // ========================================
+        // MODE SWITCHING
+        // ========================================
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            if (mode === 'practice') {
+                document.getElementById('practiceMode').style.display = 'block';
+                document.getElementById('quizMode').style.display = 'none';
+                document.getElementById('practiceBtn').classList.add('active');
+                document.getElementById('quizBtn').classList.remove('active');
+            } else if (mode === 'quiz') {
+                document.getElementById('practiceMode').style.display = 'none';
+                document.getElementById('quizMode').style.display = 'block';
+                document.getElementById('practiceBtn').classList.remove('active');
+                document.getElementById('quizBtn').classList.add('active');
+                
+                // Reset quiz to start screen
+                document.getElementById('quizStart').style.display = 'block';
+                document.getElementById('quizCard').style.display = 'none';
+                document.getElementById('quizResults').style.display = 'none';
+            }
+        }
+
+        // ========================================
+        // SIDEBAR TOGGLE
+        // ========================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('open')) {
+                renderWordList();
+            }
+        }
+
+        // ========================================
+        // WORD LIST RENDERING
+        // ========================================
+        function renderWordList() {
+            const container = document.getElementById('wordListContainer');
+            container.innerHTML = '';
+            
+            filteredWordBank.forEach((word, index) => {
+                const item = document.createElement('div');
+                item.className = 'word-list-item';
+                item.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-white font-bold text-lg">${word.word}</h4>
+                        <span class="difficulty-badge difficulty-${word.difficulty}">${word.difficulty}</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-2">${word.definition}</p>
+                    <div class="word-details" style="display: none;">
+                        <div class="mt-3 pt-3 border-t border-white border-opacity-20">
+                            ${word.examples ? `
+                                <p class="text-blue-300 text-xs font-semibold mb-1">EXAMPLES:</p>
+                                ${word.examples.map(ex => `<p class="text-gray-300 text-xs mb-2">• ${ex}</p>`).join('')}
+                            ` : ''}
+                            ${word.synonyms && word.synonyms.length > 0 ? `
+                                <p class="text-green-300 text-xs font-semibold mb-1 mt-2">SYNONYMS:</p>
+                                <p class="text-gray-300 text-xs">${word.synonyms.join(', ')}</p>
+                            ` : ''}
+                            ${word.antonyms && word.antonyms.length > 0 ? `
+                                <p class="text-red-300 text-xs font-semibold mb-1 mt-2">ANTONYMS:</p>
+                                <p class="text-gray-300 text-xs">${word.antonyms.join(', ')}</p>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <button onclick="toggleWordDetails(${index})" class="text-purple-400 text-xs mt-2 hover:text-purple-300">
+                        Show more ▼
+                    </button>
+                `;
+                
+                // Add click to jump to word
+                item.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        jumpToWord(index);
+                    }
+                });
+                
+                container.appendChild(item);
+            });
+        }
+
+        function toggleWordDetails(index) {
+            const items = document.querySelectorAll('.word-list-item');
+            const item = items[index];
+            const details = item.querySelector('.word-details');
+            const button = item.querySelector('button');
+            
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+                button.textContent = 'Show less ▲';
+                item.classList.add('expanded');
+            } else {
+                details.style.display = 'none';
+                button.textContent = 'Show more ▼';
+                item.classList.remove('expanded');
+            }
+        }
+
+        function jumpToWord(index) {
+            currentIndex = index;
+            updateDisplay();
+            switchMode('practice');
+            toggleSidebar();
+        }
+
+        // ========================================
+        // DIFFICULTY FILTERING
+        // ========================================
+        function filterByDifficulty() {
+            const filter = document.getElementById('difficultyFilter').value;
+            
+            if (filter === 'all') {
+                filteredWordBank = [...wordBank];
+            } else {
+                filteredWordBank = wordBank.filter(word => word.difficulty === filter);
+            }
+            
+            // Reset to first card of filtered set
+            currentIndex = 0;
+            updateDisplay();
+            updateStats();
+        }
+
+        // ========================================
+        // QUIZ GAME FUNCTIONS
+        // ========================================
+        function startQuiz(difficulty) {
+            // Filter words by difficulty
+            let quizWordPool = difficulty === 'all' 
+                ? [...wordBank] 
+                : wordBank.filter(word => word.difficulty === difficulty);
+            
+            if (quizWordPool.length < 4) {
+                alert('Not enough words in this difficulty level! Add more words or choose a different level.');
+                return;
+            }
+            
+            // Shuffle and take up to 10 questions
+            quizWordPool = shuffleArray(quizWordPool);
+            quizQuestions = quizWordPool.slice(0, Math.min(10, quizWordPool.length));
+            
+            // Reset quiz state
+            currentQuizIndex = 0;
+            quizScore = 0;
+            quizStreak = 0;
+            quizAnswered = 0;
+            
+            // Show quiz card
+            document.getElementById('quizStart').style.display = 'none';
+            document.getElementById('quizCard').style.display = 'block';
+            document.getElementById('quizResults').style.display = 'none';
+            
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                showQuizResults();
+                return;
+            }
+            
+            const currentQuestion = quizQuestions[currentQuizIndex];
+            selectedAnswer = null;
+            
+            // Update question counter
+            document.getElementById('quizCurrent').textContent = currentQuizIndex + 1;
+            document.getElementById('quizTotal').textContent = quizQuestions.length;
+            
+            // Update difficulty badge
+            const diffBadge = document.getElementById('quizDifficulty');
+            diffBadge.textContent = currentQuestion.difficulty;
+            diffBadge.className = `difficulty-badge difficulty-${currentQuestion.difficulty}`;
+            
+            // Show definition
+            document.getElementById('quizDefinition').textContent = currentQuestion.definition;
+            
+            // Generate options (correct answer + 3 wrong answers)
+            const options = generateQuizOptions(currentQuestion);
+            
+            // Render options
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-white font-semibold text-lg">${option}</span>
+                    </div>
+                `;
+                optionDiv.onclick = () => selectQuizAnswer(option, currentQuestion.word, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Hide next button
+            document.getElementById('quizNextBtn').style.display = 'none';
+        }
+
+        function generateQuizOptions(correctWord) {
+            const options = [correctWord.word];
+            const otherWords = wordBank.filter(w => w.word !== correctWord.word);
+            
+            // Shuffle other words and pick 3
+            const shuffled = shuffleArray(otherWords);
+            for (let i = 0; i < 3 && i < shuffled.length; i++) {
+                options.push(shuffled[i].word);
+            }
+            
+            // Shuffle options
+            return shuffleArray(options);
+        }
+
+        function selectQuizAnswer(selected, correct, optionElement) {
+            if (selectedAnswer !== null) return; // Already answered
+            
+            selectedAnswer = selected;
+            quizAnswered++;
+            
+            // Check if correct
+            const isCorrect = selected === correct;
+            
+            if (isCorrect) {
+                quizScore++;
+                quizStreak++;
+                optionElement.classList.add('correct');
+            } else {
+                quizStreak = 0;
+                optionElement.classList.add('incorrect');
+                
+                // Highlight correct answer
+                const options = document.querySelectorAll('.quiz-option');
+                options.forEach(opt => {
+                    if (opt.textContent.trim() === correct) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Update stats
+            updateQuizStats();
+            
+            // Show next button
+            document.getElementById('quizNextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            loadQuizQuestion();
+        }
+
+        function updateQuizStats() {
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('quizStreak').textContent = quizStreak + ' 🔥';
+            
+            const accuracy = quizAnswered > 0 ? Math.round((quizScore / quizAnswered) * 100) : 0;
+            document.getElementById('quizAccuracy').textContent = accuracy + '%';
+        }
+
+        function showQuizResults() {
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'block';
+            
+            const accuracy = Math.round((quizScore / quizQuestions.length) * 100);
+            
+            document.getElementById('finalScore').textContent = `${quizScore}/${quizQuestions.length}`;
+            document.getElementById('finalAccuracy').textContent = accuracy + '%';
+            
+            let message = '';
+            if (accuracy === 100) {
+                message = '🏆 Perfect score! You\'re a vocabulary master!';
+            } else if (accuracy >= 80) {
+                message = '🌟 Excellent work! Keep it up!';
+            } else if (accuracy >= 60) {
+                message = '👍 Good job! A bit more practice and you\'ll ace it!';
+            } else {
+                message = '💪 Keep practicing! You\'re making progress!';
+            }
+            
+            document.getElementById('performanceMessage').textContent = message;
+        }
+
+        function restartQuiz() {
+            document.getElementById('quizStart').style.display = 'block';
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'none';
+        }
+
+        // Shuffle array utility
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // ========================================
+        // KEYBOARD SHORTCUTS
+        // ========================================
+        document.addEventListener('keydown', (e) => {
+            // Only allow shortcuts in practice mode
+            if (currentMode !== 'practice') return;
+            
+            switch(e.key) {
+                case 'ArrowRight':
+                    nextCard();
+                    break;
+                case 'ArrowLeft':
+                    previousCard();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    toggleFlip();
+                    break;
+                case 'm':
+                case 'M':
+                    toggleMastered();
+                    break;
+            }
+        });
+
+        // Start the app
+        init();
+    </script>
+</body>
+                  </html>
